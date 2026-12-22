@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+import base64
 from pathlib import Path
 from database.db import get_connection
 
@@ -34,6 +35,38 @@ def get_lessons():
     return [dict(row) for row in rows]
 
 
+def display_study_material(file_path):
+    extension = file_path.suffix.lower()
+
+    if extension == ".pdf":
+        with open(file_path, "rb") as file:
+            base64_pdf = base64.b64encode(file.read()).decode("utf-8")
+
+        pdf_display = f"""
+            <iframe
+                src="data:application/pdf;base64,{base64_pdf}"
+                width="100%"
+                height="650"
+                type="application/pdf"
+                style="border: 1px solid #ddd; border-radius: 10px;">
+            </iframe>
+        """
+
+        st.markdown(pdf_display, unsafe_allow_html=True)
+
+    elif extension in [".mp4", ".avi"]:
+        st.video(str(file_path))
+
+    elif extension in [".ppt", ".pptx"]:
+        st.warning(
+            "PowerPoint preview requires conversion to PDF. "
+            "Please download the presentation for now."
+        )
+
+    else:
+        st.error("This file format is not supported for preview.")
+
+
 def render_classroom_page():
     st.title("📚 Digital Classroom")
     st.write("Upload and access classroom learning materials.")
@@ -62,34 +95,45 @@ def render_classroom_page():
                 st.rerun()
 
     with tab2:
-        st.subheader("Available Lessons")
-        lessons = get_lessons()
+    st.subheader("Available Lessons")
 
-        if not lessons:
-            st.info("No lessons uploaded yet.")
-        else:
-            for lesson in lessons:
-                with st.expander(
-                    f"{lesson['title']} — {lesson['subject']}"
-                ):
-                    file_path = Path(lesson["material_path"])
+    lessons = get_lessons()
 
-                    if file_path.exists():
-                        extension = file_path.suffix.lower()
+    if not lessons:
+        st.info("No lessons uploaded yet.")
 
-                        if extension == ".pdf":
-                            st.info("PDF lesson uploaded. Use the download button to open it.")
-                        elif extension in [".mp4", ".avi"]:
-                            st.video(str(file_path))
-                        else:
-                            st.info("Presentation file uploaded. Download it to view.")
+    else:
+        for lesson in lessons:
 
-                        with open(file_path, "rb") as file:
-                            st.download_button(
-                                "Download Learning Material",
-                                data=file.read(),
-                                file_name=file_path.name,
-                                key=f"download_{lesson['lesson_id']}"
-                            )
-                    else:
-                        st.error("The lesson file could not be found.")
+            with st.expander(
+                f"📚 {lesson['title']} — {lesson['subject']}",
+                expanded=False
+            ):
+
+                file_path = Path(lesson["material_path"])
+
+                if file_path.exists():
+
+                    st.write(f"**Subject:** {lesson['subject']}")
+                    st.write(f"**Material:** {file_path.name}")
+
+                    st.divider()
+
+                    # Open study material on the same page
+                    st.subheader("📖 Study Material Viewer")
+
+                    display_study_material(file_path)
+
+                    st.divider()
+
+                    # Download button
+                    with open(file_path, "rb") as file:
+                        st.download_button(
+                            "⬇️ Download Learning Material",
+                            data=file.read(),
+                            file_name=file_path.name,
+                            key=f"download_{lesson['lesson_id']}"
+                        )
+
+                else:
+                    st.error("The lesson file could not be found.")
