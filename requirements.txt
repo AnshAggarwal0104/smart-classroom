@@ -16,3 +16,4 @@ SpeechRecognition
 gTTS
 bcrypt
 cloudconvert
+streamlit-pdf-viewer
