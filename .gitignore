@@ -1,25 +1,82 @@
-# Streamlit secrets
-.streamlit/secrets.toml
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.Python
 
-# Python virtual environments
+# Build and distribution
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# Virtual environments
 venv/
+.venv/
 env/
 ENV/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
-# Python bytecode and cache
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
+# Streamlit cache
+.streamlit/cache/
 
-# IDE and Editor files
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+database/backups/
+
+# Student information and biometric data
+data/
+uploads/
+student_photos/
+face_data/
+face_encodings/
+attendance_photos/
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+
+# Trained machine learning models
+# Uncomment if you do not want to upload trained models
+# models/trained/
+
+# IDE and editor files
 .vscode/
 .idea/
+*.suo
+*.user
+*.code-workspace
 *.swp
 *.swo
 
-# OS generated files
+# Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Trained face recognition model files
+models/trained/face_labels.json
+models/trained/face_model.yml

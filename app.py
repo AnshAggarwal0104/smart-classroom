@@ -1,13 +1,14 @@
-
 import streamlit as st
 
 from database.db import create_tables, get_connection, get_students
 from modules.students import render_students_page
 from modules.attendance import render_attendance_page
+from modules.face_registration import render_face_registration_page
 from modules.classroom import render_classroom_page
 from modules.doubt_solver import render_doubt_solver_page
 from modules.examination import render_exam_page
 from modules.results import render_results_page
+
 
 
 # Page configuration
@@ -18,8 +19,10 @@ st.set_page_config(
 )
 
 
+
 # Initialize database
 create_tables()
+
 
 
 # Get live dashboard statistics
@@ -49,6 +52,7 @@ def get_dashboard_stats():
         conn.close()
 
 
+
 # Sidebar navigation
 st.sidebar.title("🎓 Smart Classroom")
 st.sidebar.caption("AI-Based Classroom Management System")
@@ -58,6 +62,7 @@ page = st.sidebar.radio(
     [
         "Dashboard",
         "Student Management",
+        "Face Registration",
         "Smart Attendance",
         "Digital Classroom",
         "AI Doubt Solver",
@@ -65,6 +70,7 @@ page = st.sidebar.radio(
         "Results & Analytics"
     ]
 )
+
 
 
 # Dashboard
@@ -135,9 +141,17 @@ if page == "Dashboard":
     )
 
 
+
 # Student Management
 elif page == "Student Management":
     render_students_page()
+
+
+
+# Face Registration
+elif page == "Face Registration":
+    render_face_registration_page()
+
 
 
 # Smart Attendance
@@ -145,9 +159,11 @@ elif page == "Smart Attendance":
     render_attendance_page()
 
 
+
 # Digital Classroom
 elif page == "Digital Classroom":
     render_classroom_page()
+
 
 
 # AI Doubt Solver
@@ -155,9 +171,11 @@ elif page == "AI Doubt Solver":
     render_doubt_solver_page()
 
 
+
 # MCQ Examination
 elif page == "MCQ Examination":
     render_exam_page()
+
 
 
 # Results & Analytics
