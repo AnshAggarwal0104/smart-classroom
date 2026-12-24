@@ -1,5 +1,5 @@
 streamlit
-numpy==2.5.5
+numpy==2.2.6
 pandas==2.2.3
 opencv-contrib-python
 pyarrow==19.0.1
